@@ -1,0 +1,11 @@
+com\CasheaCloneApplication.class
+com\cashea\app\repository\CasheaSqliteRepository.class
+com\cashea\app\model\EstadoCuota.class
+com\cashea\app\controller\PlanCuotasController.class
+com\cashea\app\dto\CrearOrdenRequest.class
+com\cashea\app\model\Usuario.class
+com\cashea\app\model\Cuota.class
+com\cashea\app\model\Orden.class
+com\cashea\app\service\PlanCuotasService.class
+com\cashea\app\model\Producto.class
+com\cashea\app\model\EstadoOrden.class

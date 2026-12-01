@@ -1,0 +1,69 @@
+<!-- src/main/resources/static/index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuotaFlash — Compras en Cuotas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <strong>CuotaFlash</strong>
+    </div>
+    <div class="credit-pill">
+      <span>Línea disponible:</span>
+      <strong id="lineaCredito">$0.00</strong>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Compra hoy y paga en cuotas claras</h1>
+        <p>Simula tu inicial, revisa el calendario quincenal y gestiona tus pagos desde un solo panel.</p>
+      </div>
+    </section>
+
+    <section class="grid-main">
+      <div>
+        <h2>Catálogo de productos</h2>
+        <div id="catalogo" class="cards-grid"></div>
+      </div>
+
+      <aside class="simulador-card" id="simulador">
+        <h2>Simulador de compra</h2>
+        <p id="productoSeleccionadoNombre" class="muted">Selecciona un producto para simular</p>
+
+        <label for="inicialRange">Porcentaje de inicial: <strong id="inicialPctLabel">40%</strong></label>
+        <input type="range" id="inicialRange" min="20" max="60" step="10" value="40" />
+
+        <label for="cuotasSelect">Número de cuotas</label>
+        <select id="cuotasSelect">
+          <option value="2">2 cuotas (cada 14 días)</option>
+          <option value="3" selected>3 cuotas (cada 14 días)</option>
+          <option value="4">4 cuotas (cada 14 días)</option>
+        </select>
+
+        <div class="resumen-box">
+          <div class="fila"><span>Precio total:</span><strong id="simTotal">$0.00</strong></div>
+          <div class="fila"><span>Inicial hoy:</span><strong id="simInicial" class="accent">$0.00</strong></div>
+          <div class="fila"><span>Cada cuota:</span><strong id="simCuota">$0.00</strong></div>
+        </div>
+
+        <button id="btnConfirmarOrden" class="btn-primary" disabled>Confirmar compra en cuotas</button>
+        <p id="mensajeEstado" class="feedback"></p>
+      </aside>
+    </section>
+
+    <section class="ordenes-section">
+      <h2>Mis órdenes y calendario de cuotas</h2>
+      <div id="listaOrdenes" class="ordenes-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

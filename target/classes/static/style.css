@@ -1,0 +1,178 @@
+/* src/main/resources/static/styles.css */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #5b21b6;
+  --primary-hover: #4c1d95;
+  --accent: #059669;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.2rem; }
+.logo-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #10b981);
+}
+
+.credit-pill {
+  background: #ede9fe;
+  color: var(--primary);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.container { max-width: 1160px; margin: 0 auto; padding: 2rem 1.25rem; }
+
+.hero {
+  background: linear-gradient(120deg, #4c1d95, #6d28d9);
+  color: #fff;
+  padding: 2rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+}
+.hero h1 { margin: 0 0 0.4rem; font-size: 1.8rem; }
+.hero p { margin: 0; opacity: 0.9; }
+
+.grid-main {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .grid-main { grid-template-columns: 1fr; }
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.06); }
+.card.selected { border: 2px solid var(--primary); }
+.card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+.card-body { padding: 0.9rem; }
+.tag { font-size: 0.75rem; color: var(--primary); font-weight: 600; }
+.card-title { margin: 0.25rem 0; font-size: 1rem; }
+.price { font-size: 1.1rem; font-weight: 700; }
+
+.simulador-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.4rem;
+}
+.simulador-card h2 { margin-top: 0; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+label { display: block; margin: 1rem 0 0.4rem; font-size: 0.9rem; }
+input[type="range"], select { width: 100%; }
+select { padding: 0.55rem; border-radius: 8px; border: 1px solid var(--border); }
+
+.resumen-box {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 0.9rem;
+  margin: 1.1rem 0;
+}
+.fila { display: flex; justify-content: space-between; margin: 0.35rem 0; }
+.accent { color: var(--accent); }
+
+.btn-primary {
+  width: 100%;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.feedback { min-height: 1.2rem; font-size: 0.88rem; margin-top: 0.6rem; }
+
+.ordenes-section { margin-top: 2.5rem; }
+.ordenes-list { display: grid; gap: 1rem; }
+
+.orden-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+.orden-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+}
+.badge.completada { background: #d1fae5; color: #065f46; }
+
+.cuotas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+.cuota-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  background: #fafafa;
+}
+.btn-pagar {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.45rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
