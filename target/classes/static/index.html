@@ -1,44 +1,77 @@
-<!-- src/main/resources/static/index.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CuotaFlash — Compras en Cuotas</title>
+  <title>Casheo | Compra hoy y paga en cuotas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <span class="logo-dot"></span>
-      <strong>CuotaFlash</strong>
+      <strong>Casheo</strong>
+      <span class="brand-tag">Cuotas 0%</span>
     </div>
     <div class="credit-pill">
-      <span>Línea disponible:</span>
+      <span class="credit-label">Línea disponible</span>
       <strong id="lineaCredito">$0.00</strong>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div>
-        <h1>Compra hoy y paga en cuotas claras</h1>
-        <p>Simula tu inicial, revisa el calendario quincenal y gestiona tus pagos desde un solo panel.</p>
+      <div class="hero-content">
+        <span class="hero-badge">Compra inteligente • Sin intereses</span>
+        <h1>Hoy es tuyo. Paga después.</h1>
+        <p>Elige tu producto, ajusta tu inicial y visualiza tus cuotas quincenales al instante desde un solo panel.</p>
+        <div class="hero-features">
+          <span>✓ Inicial flexible</span>
+          <span>✓ Cuotas cada 14 días</span>
+          <span>✓ Control total</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mini-card">
+          <div class="mini-card-top">
+            <span>Plan Casheo</span>
+            <span class="mini-pill">Activo</span>
+          </div>
+          <div class="mini-card-amount">0% Interés</div>
+          <div class="mini-card-bars">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="grid-main">
       <div>
-        <h2>Catálogo de productos</h2>
+        <div class="section-head">
+          <h2>Catálogo de productos</h2>
+          <span class="section-sub">Haz clic en un artículo para simular</span>
+        </div>
         <div id="catalogo" class="cards-grid"></div>
       </div>
 
       <aside class="simulador-card" id="simulador">
-        <h2>Simulador de compra</h2>
+        <div class="sim-header">
+          <h2>Simulador de compra</h2>
+          <span class="sim-chip">Quincenal</span>
+        </div>
         <p id="productoSeleccionadoNombre" class="muted">Selecciona un producto para simular</p>
 
-        <label for="inicialRange">Porcentaje de inicial: <strong id="inicialPctLabel">40%</strong></label>
+        <label for="inicialRange">
+          Porcentaje de inicial: <strong id="inicialPctLabel" class="pct-badge">40%</strong>
+        </label>
         <input type="range" id="inicialRange" min="20" max="60" step="10" value="40" />
+        <div class="range-ticks">
+          <span>20%</span><span>30%</span><span>40%</span><span>50%</span><span>60%</span>
+        </div>
 
         <label for="cuotasSelect">Número de cuotas</label>
         <select id="cuotasSelect">
@@ -48,9 +81,9 @@
         </select>
 
         <div class="resumen-box">
-          <div class="fila"><span>Precio total:</span><strong id="simTotal">$0.00</strong></div>
-          <div class="fila"><span>Inicial hoy:</span><strong id="simInicial" class="accent">$0.00</strong></div>
-          <div class="fila"><span>Cada cuota:</span><strong id="simCuota">$0.00</strong></div>
+          <div class="fila"><span>Precio total</span><strong id="simTotal">$0.00</strong></div>
+          <div class="fila"><span>Inicial hoy</span><strong id="simInicial" class="accent">$0.00</strong></div>
+          <div class="fila fila-destacada"><span>Cada cuota</span><strong id="simCuota">$0.00</strong></div>
         </div>
 
         <button id="btnConfirmarOrden" class="btn-primary" disabled>Confirmar compra en cuotas</button>
@@ -59,7 +92,10 @@
     </section>
 
     <section class="ordenes-section">
-      <h2>Mis órdenes y calendario de cuotas</h2>
+      <div class="section-head">
+        <h2>Mis órdenes y calendario de cuotas</h2>
+        <span class="section-sub">Gestiona tus próximos vencimientos</span>
+      </div>
       <div id="listaOrdenes" class="ordenes-list"></div>
     </section>
   </main>

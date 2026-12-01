@@ -4,6 +4,7 @@ const API_URL = "/api";
 
 let productos = [];
 let seleccionado = null;
+const ordenesAbiertas = new Set();
 
 const elLinea = document.getElementById("lineaCredito");
 const elCatalogo = document.getElementById("catalogo");
@@ -77,7 +78,7 @@ function renderOrdenes(ordenes) {
 
   ordenes.forEach((o) => {
     const div = document.createElement("div");
-    div.className = "orden-card";
+    div.className = `orden-card ${ordenesAbiertas.has(o.id) ? "abierta" : ""}`;
     const esCompletada = o.estado === "COMPLETADA";
 
     const cuotasHtml = (o.cuotas || []).map((c) => {
@@ -105,6 +106,18 @@ function renderOrdenes(ordenes) {
       </div>
       <div class="cuotas-grid">${cuotasHtml}</div>
     `;
+
+    div.addEventListener("click", (e) => {
+      if (e.target.closest(".btn-pagar")) return;
+
+      const estaAbierta = div.classList.toggle("abierta");
+      if (estaAbierta) {
+        ordenesAbiertas.add(o.id);
+      } else {
+        ordenesAbiertas.delete(o.id);
+      }
+    });
+
     elListaOrdenes.appendChild(div);
   });
 }
