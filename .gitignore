@@ -22,3 +22,11 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+# Base de datos local SQLite
+cashea.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Configuración local de VS Code
+.vscode/  
